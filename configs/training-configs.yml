@@ -1,0 +1,42 @@
+# Traning Configuration for Elephant identification
+
+#Model Configuration
+model:
+  architecture: efficientnet_b3
+  pretrained: true
+  num_classes: 100
+  feature_dim: 512
+  model_type: classification
+
+# Data Configuration
+data:
+  data_dir : data/processed
+  image_size: 300
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+
+  # Data Augmentation
+  augmentation:
+    enabled: true
+    horizontal_flip: true
+    vertical_flip: false
+    rotation: 15
+    zoom: 0.1
+    brightness_range: [0.8, 1.2]
+    normalization:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+    brightness: 0.2
+    contrast : 0.2
+    saturation : 0.2
+    hue : 0.1
+    translate: 0.1
+
+# Training Configuration
+training:
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.0005
+  momentum: 0.9
+  batch_size: 32
